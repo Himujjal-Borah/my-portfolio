@@ -33,7 +33,7 @@ export function Contact() {
   return (
     <section id="contact" className="contact">
       <div className="container">
-        <SectionTitle>
+        <SectionTitle eyebrow="Say hello">
           Get In <span className="text-gradient">Touch</span>
         </SectionTitle>
 

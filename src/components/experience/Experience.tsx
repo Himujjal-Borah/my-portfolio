@@ -9,7 +9,7 @@ export function Experience() {
   return (
     <section id="experience" className="experience">
       <div className="container">
-        <SectionTitle>
+        <SectionTitle eyebrow="My journey">
           Experience &amp; <span className="text-gradient">Education</span>
         </SectionTitle>
 

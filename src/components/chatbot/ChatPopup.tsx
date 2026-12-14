@@ -1,7 +1,7 @@
 import { useRef, useEffect } from 'react'
 import { useChatStore } from '@/store/useChatStore'
 import { getSessionId } from '@/utils/sessionId'
-import { getKeywordResponse, getN8nChatResponse } from '@/services/chatbotApi'
+import { getBotResponse } from '@/services/chatbotApi'
 import { SuggestionChips } from './SuggestionChips'
 import { FormattedText } from './FormattedText'
 
@@ -19,8 +19,7 @@ export function ChatPopup() {
     if (showChips) setShowChips(false)
     setTyping(true)
     await new Promise((r) => setTimeout(r, 500 + Math.random() * 700))
-    const keywordResponse = getKeywordResponse(text)
-    const botText = keywordResponse || await getN8nChatResponse(text, sessionId)
+    const botText = await getBotResponse(text, sessionId)
     setTyping(false)
     addMessage({ id: crypto.randomUUID(), role: 'bot', text: botText, timestamp: Date.now() })
   }

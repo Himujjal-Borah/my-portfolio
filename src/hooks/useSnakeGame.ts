@@ -42,9 +42,9 @@ export function useSnakeGame() {
     const isLight = document.documentElement.classList.contains('light')
     const bg = isLight ? '#eceef2' : '#0f131c'
     const gridDot = isLight ? '#cbd5e1' : '#1c2331'
-    const snakeHead = '#6366f1'
-    const snakeBody = '#4f46e5'
-    const foodColor = '#a5b4fc'
+    const snakeHead = '#0d9488'
+    const snakeBody = '#0f766e'
+    const foodColor = '#14b8a6'
 
     // Background
     ctx.fillStyle = bg
@@ -73,7 +73,7 @@ export function useSnakeGame() {
     // Snake head glow
     const head = snake[0]
     ctx.shadowBlur = 12
-    ctx.shadowColor = '#6366f1'
+    ctx.shadowColor = '#0d9488'
     ctx.fillStyle = snakeHead
     ctx.fillRect(head.x * GRID_SIZE + 1, head.y * GRID_SIZE + 1, GRID_SIZE - 2, GRID_SIZE - 2)
     ctx.shadowBlur = 0
@@ -98,11 +98,11 @@ export function useSnakeGame() {
       ctx.fillStyle = 'rgba(0, 0, 0, 0.6)'
       ctx.fillRect(0, 0, CANVAS_W, CANVAS_H)
       ctx.fillStyle = '#ef4444'
-      ctx.font = 'bold 28px Montserrat, sans-serif'
+      ctx.font = 'bold 28px Inter, sans-serif'
       ctx.textAlign = 'center'
       ctx.fillText('GAME OVER', CANVAS_W / 2, CANVAS_H / 2 - 10)
-      ctx.fillStyle = '#a5b4fc'
-      ctx.font = '16px Poppins, sans-serif'
+      ctx.fillStyle = '#5eead4'
+      ctx.font = '16px JetBrains Mono, monospace'
       ctx.fillText(`Score: ${state.score}`, CANVAS_W / 2, CANVAS_H / 2 + 25)
     }
   }, [state.gameOver, state.score])

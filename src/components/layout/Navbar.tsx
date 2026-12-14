@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
-import { FaMoon, FaSun, FaBars, FaTimes } from 'react-icons/fa'
-import { useThemeStore } from '@/store/useThemeStore'
+import { FaBars, FaTimes } from 'react-icons/fa'
 
 const NAV_LINKS = [
   { href: '#home', label: 'Home' },
@@ -12,12 +11,13 @@ const NAV_LINKS = [
 ]
 
 export function Navbar() {
-  const { theme, toggle } = useThemeStore()
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeLink, setActiveLink] = useState('#home')
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
+      setScrolled(window.scrollY > 8)
       const sections = NAV_LINKS.map((l) => l.href.slice(1))
       for (const id of sections.reverse()) {
         const el = document.getElementById(id)
@@ -27,6 +27,7 @@ export function Navbar() {
         }
       }
     }
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -41,7 +42,7 @@ export function Navbar() {
   }
 
   return (
-    <nav className="navbar">
+    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="nav-container">
         <a href="#home" onClick={(e) => { e.preventDefault(); handleNavClick('#home') }} className="nav-logo">
           HIMUJJAL BORAH
@@ -59,9 +60,6 @@ export function Navbar() {
           ))}
         </div>
         <div className="nav-actions">
-          <button onClick={toggle} className="theme-toggle" aria-label="Toggle theme">
-            {theme === 'dark' ? <FaSun /> : <FaMoon />}
-          </button>
           <button onClick={() => setMenuOpen(!menuOpen)} className="nav-toggle" aria-label="Toggle menu">
             {menuOpen ? <FaTimes /> : <FaBars />}
           </button>

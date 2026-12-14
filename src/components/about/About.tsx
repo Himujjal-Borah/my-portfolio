@@ -12,7 +12,7 @@ export function About() {
   return (
     <section id="about" className="about">
       <div className="container">
-        <SectionTitle>
+        <SectionTitle eyebrow="Intro">
           About <span className="text-gradient">Me</span>
         </SectionTitle>
         <div className="about-content">

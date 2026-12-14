@@ -21,7 +21,7 @@ export function Skills() {
       className="skills"
     >
       <div className="container">
-        <SectionTitle>
+        <SectionTitle eyebrow="What I work with">
           My <span className="text-gradient">Skills</span>
         </SectionTitle>
 

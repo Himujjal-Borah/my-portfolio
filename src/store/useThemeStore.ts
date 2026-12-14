@@ -17,7 +17,7 @@ export const useThemeStore = create<ThemeState>()(
         })),
     }),
     {
-      name: 'portfolio-theme-v2',
+      name: 'portfolio-theme-v3',
     }
   )
 )

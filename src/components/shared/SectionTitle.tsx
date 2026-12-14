@@ -1,5 +1,13 @@
-interface SectionTitleProps { children: React.ReactNode }
+interface SectionTitleProps {
+  children: React.ReactNode
+  eyebrow?: string
+}
 
-export function SectionTitle({ children }: SectionTitleProps) {
-  return <h2 className="section-title">{children}</h2>
+export function SectionTitle({ children, eyebrow }: SectionTitleProps) {
+  return (
+    <div className="section-heading">
+      {eyebrow && <p className="section-eyebrow">{eyebrow}</p>}
+      <h2 className="section-title">{children}</h2>
+    </div>
+  )
 }
